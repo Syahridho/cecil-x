@@ -30,16 +30,17 @@ class Lelang extends Model
 
     public function petugas()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'id_petugas', 'id');
     }
+    
 
     public function barang()
     {
-        return $this->belongsTo(Barang::class);
+        return $this->belongsTo(Barang::class, 'id_barang', 'id');
     }
 
     public function history()
     {
-        return $this->hasOne(History::class, 'id_lelang');
+        return $this->hasOne(History::class, 'id_lelang', 'id');
     }
 }

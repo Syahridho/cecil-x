@@ -18,52 +18,29 @@ class DatabaseSeeder extends Seeder
         // \App\Models\User::factory(10)->create();
         DB::table('users')->insert([
             'id'=>'1',
-            'nama'=>'Admin Pojok Lelang',
-            'username'=>'pojoklelangadmin',
+            'nama'=>'Admin Lelang',
+            'username'=>'lelangadmin',
             'password'=>Hash::make('password'),
             'level'=>'Administrator',
             'created_at'=>date('Y-m-d H:i:s')
         ]);
         DB::table('users')->insert([
             'id'=>'2',
-            'nama'=>'Petugas Pojok Lelang',
-            'username'=>'pojoklelangpetugas',
+            'nama'=>'Petugas Lelang',
+            'username'=>'lelangpetugas',
             'password'=>Hash::make('password'),
             'level'=>'Petugas',
             'created_at'=>date('Y-m-d H:i:s')
         ]);
         DB::table('users')->insert([
             'id'=>'3',
-            'nama'=>'Muhamad Citra Hidayat',
-            'username'=>'citrahdy',
+            'nama'=>'Cesil',
+            'username'=>'cesil',
             'password'=>Hash::make('12345678'),
             'level'=>'Masyarakat',
             'created_at'=>date('Y-m-d H:i:s')
         ]);
-        DB::table('users')->insert([
-            'id'=>'4',
-            'nama'=>'Lintang Balakosa Ardhana',
-            'username'=>'lintang',
-            'password'=>Hash::make('12345678'),
-            'level'=>'Masyarakat',
-            'created_at'=>date('Y-m-d H:i:s')
-        ]);
-        DB::table('users')->insert([
-            'id'=>'5',
-            'nama'=>'Amanda Cahya Kamila',
-            'username'=>'cykmila',
-            'password'=>Hash::make('12345678'),
-            'level'=>'Masyarakat',
-            'created_at'=>date('Y-m-d H:i:s')
-        ]);
-        DB::table('users')->insert([
-            'id' => '6',
-            'nama' => 'Fiana Al Mahdyani',
-            'username' => 'fianaaa',
-            'password' => Hash::make('12345678'),
-            'level' => 'Masyarakat',
-            'created_at' => date('Y-m-d H:i:s')
-        ]);
+      
         DB::table('barang')->insert([
             'id' => '1',
             'nama_barang' => 'Rubik GAN 3x3 Magnetic',

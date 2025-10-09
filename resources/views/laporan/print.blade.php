@@ -38,7 +38,7 @@
                                             <td>Rp {{ $item->penawaran_harga }}</td>
                                             <td>
                                                 @if ($item->status === 'Ditutup')
-                                                    <button class="btn btn-sm text-white" style="background-color: #055E68">Lelang Selesai</button>
+                                                    <button class="btn btn-sm text-white" style="background-color: #1e293b">Lelang Selesai</button>
                                                 {{-- @else
                                                     <button class="btn btn-sm btn-secondary">{{ $item->status }}</button> --}}
                                                 @endif

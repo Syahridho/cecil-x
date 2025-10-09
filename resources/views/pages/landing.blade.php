@@ -2,139 +2,199 @@
 
 @section('content')
     <main id="main" class="main main-landing">
-        <div class="position-relative overflow-hidden p-5 p-md-5 text-white bg-light bimage" style="background-image:url({{ asset('img/lading2.jpg') }}); background-repeat: no-repeat; position:relative;background-size:cover; ">
+        <!-- Hero Section - Original Design -->
+        <div class="position-relative overflow-hidden p-5 p-md-5 text-white bg-light bimage" 
+             style="background-image:url({{ asset('img/lading2.jpg') }}); 
+                    background-repeat: no-repeat; 
+                    position:relative;
+                    background-size:cover;">
             <div class="p-lg-3 my-5 judul">
-                <h1 class="display-5 fw-bold">Pojok Lelang</h1>
+                <h1 class="display-5 fw-bold">Lelang</h1>
                 <blockquote class="blockquote">
-                    <p class="lead fw-normal mt-3">A Real-time Auction Site for Everyone.</p>
+                    <p class="lead fw-normal mt-3">Situs Lelang Waktu Nyata untuk Semua Orang.</p>
                 </blockquote>
-                <a class="btn btn-sm text-white" href="{{ url('/gallery') }}" style="background-color: #055E68 ;border-radius: 20px">Mulai Lelang</a>
+                <a class="btn btn-sm text-white" href="{{ url('/gallery') }}" style="background-color: #1e293b ;border-radius: 20px">Mulai Lelang</a>
                 <figure class="text-end">
                     <blockquote class="blockquote">
-                        <p>Everyone can Bid.</p>
+                        <p>Semua bisa bergabung.</p>
                     </blockquote>
                     <figcaption class="blockquote-footer">
-                        <cite title="Source Title" style="color:#ffffff">Pojok Lelang</cite>
+                        <cite title="Source Title" style="color:#ffffff">Lelang, Cesil </cite>
                     </figcaption>
                 </figure>
             </div>
-            </div>
-                <div class="product-device shadow-sm d-none d-md-block"></div>
-                <div class="product-device product-device-2 shadow-sm d-none d-md-block"></div>
+            <div class="product-device shadow-sm d-none d-md-block"></div>
+            <div class="product-device product-device-2 shadow-sm d-none d-md-block"></div>
+        </div>
+
+        <!-- Featured Products Section -->
+        <div class="py-4 bg-light">
+            <div class="container">
+                <!-- Section Header -->
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold mb-2 mt-5" style="color: #1e293b; font-size: 1.75rem;">
+                        Produk Unggulan
+                    </h2>
+                    <p class="text-muted" style="font-size: 0.9rem;">Temukan barang impian Anda dengan harga terbaik</p>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="row g-3 justify-content-center">
+                    @foreach ($products as $product)
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100 d-flex flex-column" 
+                                 style="border-radius: 12px; overflow: hidden; transition: all 0.3s ease;">
+                                
+                                <!-- Image Section -->
+                                <div class="position-relative" style="height: 200px; overflow: hidden; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <img src="{{ url('img/barang/'.$product->foto) }}" 
+                                         class="w-100 h-100 object-fit-cover" 
+                                         alt="{{ $product->nama_barang }}"
+                                         style="transition: transform 0.3s ease;">
+                                    
+                                    <!-- Badge Overlay -->
+                                    <div class="position-absolute top-0 end-0 m-2">
+                                        <span class="badge bg-success px-2 py-1" style="border-radius: 8px; font-size: 0.7rem;">
+                                            <i class="bi bi-fire"></i> Hot
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Content Section -->
+                                <div class="card-body p-3 d-flex flex-column flex-grow-1">
+                                    <h6 class="card-title fw-bold mb-2" style="color: #1e293b; font-size: 1rem;">
+                                        {{ $product->nama_barang }}
+                                    </h6>
+                                    
+                                    <p class="card-text text-muted mb-2 flex-grow-1" style="font-size: 0.8rem; line-height: 1.5;">
+                                        {{ Str::limit($product->deskripsi_barang, 60) }}
+                                    </p>
+                                    
+                                    <!-- Price Section -->
+                                    <div class="mb-2 p-2 rounded" style="background-color: #f8fafc;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <small class="text-muted d-block" style="font-size: 0.65rem;">Harga Saat Ini</small>
+                                                <strong class="d-block" style="color: #059669; font-size: 0.95rem;">
+                                                    Rp {{ number_format($product->penawaran_harga ?? $product->harga_awal, 0, ',', '.') }}
+                                                </strong>
+                                            </div>
+                                            <div>
+                                                @if($product->penawaran_harga)
+                                                <span class="badge bg-success" style="font-size: 0.65rem;">
+                                                    <i class="bi bi-arrow-up"></i> Ditawar
+                                                </span>
+                                                @else
+                                                <span class="badge bg-info" style="font-size: 0.65rem;">
+                                                    <i class="bi bi-tag"></i> Baru
+                                                </span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Button -->
+                                    <div class="d-grid mt-auto">
+                                        @if (Auth::check())
+                                            <a href="{{ url('gallery/'.$product->id) }}" 
+                                               class="btn btn-sm text-white" 
+                                               style="background-color: #1e293b; border-radius: 8px; padding: 0.5rem; transition: all 0.3s ease; font-size: 0.85rem;">
+                                                <i class="bi bi-hammer me-1"></i>Ikut Lelang
+                                            </a>
+                                        @else
+                                            <a href="{{ url('/login') }}" 
+                                               class="btn btn-sm btn-outline-dark" 
+                                               style="border-radius: 8px; border-width: 1.5px; padding: 0.5rem; transition: all 0.3s ease; font-size: 0.85rem;">
+                                                <i class="bi bi-box-arrow-in-right me-1"></i>Login untuk Lelang
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <!-- Empty State -->
+                @if ($products->isEmpty())
+                    <div class="text-center py-4">
+                        <div class="mb-3">
+                            <i class="bi bi-inbox" style="font-size: 3rem; color: #cbd5e1;"></i>
+                        </div>
+                        <h5 class="text-muted mb-2">Belum Ada Produk Lelang</h5>
+                        <p class="text-muted" style="font-size: 0.9rem;">Saat ini belum ada produk lelang yang sedang dibuka. Silakan cek kembali nanti! 😊</p>
+                    </div>
+                @endif
             </div>
         </div>
 
-        <div>
-            <h2 class="position-relative overflow-hidden text-center mt-5">Produk Unggulan</h2>
-            <div class="album py-4">
-                <div class="container">
-                    {{-- <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3"> --}}
-                    <div class="row align-items-top">
-                        <div class="col-lg-6">
-                            <div class="card mb-3">
-                                <div class="row g-0">
-                                    <div class="col-md-5">
-                                        <img src="{{ url('img/barang/'.$product1->foto) }}" style="max-width: 200px; max-height: 200px" class="img-fluid rounded-start" alt="Foto Barang">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body">
-                                            <h5 class="card-title">{{ $product1->nama_barang }}</h5>
-                                            <p class="card-text">{{ $product1->deskripsi_barang }}</p>
-                                            <p class="card-text">Harga:
-                                                @if ($product1->penawaran_harga === null)
-                                                    Rp {{ $product1->harga_awal }}
-                                                @else
-                                                    Rp {{ $product1->penawaran_harga }}
-                                                @endif
-                                            </p>
-                                            <div class="btn-group">
-                                                @if (Auth::check())
-                                                    <a href="{{ url('gallery/'.$product1->id) }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">Ikut Lelang</a>
-                                                @else
-                                                    <a href="{{ url('/login') }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">Ikut Lelang</a>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+        <!-- Features Section -->
+        <div class="py-4 bg-white">
+            <div class="container">
+                <div class="row g-3 text-center">
+                    <div class="col-md-4">
+                        <div class="p-3">
+                            <div class="mb-2">
+                                <i class="bi bi-shield-check" style="font-size: 2.5rem; color: #667eea;"></i>
                             </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="card mb-3">
-                                <div class="row g-0">
-                                    <div class="col-md-5">
-                                        <img src="{{ url('img/barang/'.$product2->foto) }}" style="max-width: 200px; max-height: 200px" class="img-fluid rounded-start" alt="Foto Barang">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body">
-                                            <h5 class="card-title">{{ $product2->nama_barang }}</h5>
-                                            <p class="card-text">{{ $product2->deskripsi_barang }}</p>
-                                            <p class="card-text">Harga:
-                                                @if ($product2->penawaran_harga === null)
-                                                    Rp {{ $product2->harga_awal }}
-                                                @else
-                                                    Rp {{ $product2->penawaran_harga }}
-                                                @endif
-                                            </p>
-                                            <div class="btn-group">
-                                                @if (Auth::check())
-                                                    <a href="{{ url('gallery/'.$product2->id) }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">Ikut Lelang</a>
-                                                @else
-                                                    <a href="{{ url('/login') }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">Ikut Lelang</a>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <h6 class="fw-bold mb-1">Aman & Terpercaya</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">Sistem keamanan terjamin untuk setiap transaksi lelang</p>
                         </div>
                     </div>
-                    <div class="row d-flex justify-content-center">
-                        <div class="col-lg-6">
-                            <div class="card mb-3">
-                                <div class="row g-0">
-                                    <div class="col-md-5">
-                                        <img src="{{ url('img/barang/'.$product3->foto) }}" style="max-width: 200px; max-height: 200px" class="img-fluid rounded-start" alt="Foto Barang">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body">
-                                            <h5 class="card-title">{{ $product3->nama_barang }}</h5>
-                                                <p class="card-text">{{ $product3->deskripsi_barang }}</p>
-                                                <p class="card-text">Harga:
-                                                    @if ($product3->penawaran_harga === null)
-                                                        Rp {{ $product3->harga_awal }}
-                                                    @else
-                                                        Rp {{ $product3->penawaran_harga }}
-                                                    @endif
-                                                </p>
-                                                <div class="btn-group">
-                                                    @if (Auth::check())
-                                                        <a href="{{ url('gallery/'.$product3->id) }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">Ikut Lelang</a>
-                                                    @else
-                                                    <a href="{{ url('/login') }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">Ikut Lelang</a>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                    <div class="col-md-4">
+                        <div class="p-3">
+                            <div class="mb-2">
+                                <i class="bi bi-lightning-charge" style="font-size: 2.5rem; color: #764ba2;"></i>
                             </div>
+                            <h6 class="fw-bold mb-1">Real-time Bidding</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">Penawaran langsung dengan update harga secara real-time</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3">
+                            <div class="mb-2">
+                                <i class="bi bi-people" style="font-size: 2.5rem; color: #667eea;"></i>
+                            </div>
+                            <h6 class="fw-bold mb-1">Untuk Semua</h6>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">Platform terbuka untuk siapa saja yang ingin berpartisipasi</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-        {{-- <div class="px-3 py-1 my-1 text-center">
-            <h2 class="mb-5 text">Tentang Kami</h2>
-            <div class="col-lg-6 mx-auto">
-                <p class="lead mb-4">Pojok Lelang merupakan website lelang online yang ideal bagi semua orang untuk menemukan barang-barang impian mereka dengan mudah, aman, dan efisien.</p>
-                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-                    <li class="ms-3" style="list-style:none"><a class="text-muted" style="font-size: 30px" href="https://github.com/r-aozora"><i style="color: #171515" class="bi bi-github mb-0"></i></a></li>
-                    <li class="ms-3" style="list-style:none"><a class="text-muted" style="font-size: 30px" href="https://github.com/codezeros18"><i style="color: #C13584" class="bi bi-instagram"></i></a></li>
-                    <li class="ms-3" style="list-style:none"><a class="text-muted" style="font-size: 30px" href="https://github.com/cykmila"><i style="color:#3b5998" class="bi bi-facebook"></i></a></li>
-                    <li class="ms-3" style="list-style:none"><a class="text-muted" style="font-size: 30px" href="https://github.com/cykmila"><i style="color: #1DA1F2" class="bi bi-twitter"></i></a></li>
-                </div>
-            </div>
-        </div> --}}
     </main>
+
+    <style>
+        /* Card Hover Effects */
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Button Hover */
+        .card .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.25);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: #1e293b !important;
+            color: white !important;
+            border-color: #1e293b !important;
+        }
+
+        /* Smooth Transitions */
+        .card, .btn, img {
+            transition: all 0.3s ease;
+        }
+
+        /* Container Max Width */
+        .container {
+            max-width: 1140px;
+        }
+    </style>
 @endsection

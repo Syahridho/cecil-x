@@ -24,7 +24,7 @@
                                     </div>
                                 </div>
                             <div class="text-end col-6 mb-3">
-                                <a href="{{ url('/laporan/print') }}" target="blank_" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">
+                                <a href="{{ url('/laporan/print') }}" target="blank_" type="button" class="btn btn-sm text-white" style="background-color: #1e293b; border-radius:20px">
                                     <i class="bi bi-printer"></i> Print Laporan
                                 </a>
                             </div>
@@ -49,7 +49,7 @@
                                             <td>Rp {{ $item->penawaran_harga }}</td>
                                             <td>
                                                 @if ($item->status === 'Ditutup')
-                                                    <button class="btn btn-sm text-white" style="background-color: #055E68">Lelang Selesai</button>
+                                                    <button class="btn btn-sm text-white" style="background-color: #1e293b">Lelang Selesai</button>
                                                 {{-- @else
                                                     <button class="btn btn-sm btn-secondary">{{ $item->status }}</button> --}}
                                                 @endif

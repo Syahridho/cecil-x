@@ -29,13 +29,6 @@
                             <form action="{{ url('barang') }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row mb-3">
-                                    <label for="id" class="col-md-4 col-lg-3 col-form-label">ID Barang</label>
-                                    <div class="col-md-8 col-lg-9"> 
-                                        <input name="id" type="number" class="form-control" id="id" value="{{ Session::get('id') }}">
-                                        <div class="invalid-feedback"> Masukkan ID yang valid</div>
-                                    </div>
-                                </div>
-                                <div class="row mb-3">
                                     <label for="nama_barang" class="col-md-4 col-lg-3 col-form-label">Nama Barang</label>
                                     <div class="col-md-8 col-lg-9">
                                         <input name="nama_barang" type="text" class="form-control" id="nama_barang" value="{{ Session::get('nama_barang') }}">
@@ -52,7 +45,7 @@
                                 <div class="row mb-3">
                                     <label for="deskripsi_barang" class="col-md-4 col-lg-3 col-form-label">Deskripsi Barang</label>
                                     <div class="col-md-8 col-lg-9"> 
-                                        <textarea name="deskripsi_barang" class="form-control" id="deskripsi_barang" style="height: 100px"></textarea value="{{ Session::get('deskripsi') }}">
+                                        <textarea name="deskripsi_barang" class="form-control" id="deskripsi_barang" style="height: 100px"></textarea value="{{ Session::get('deskripsi_barang') }}">
                                         <div class="invalid-feedback"> Masukkan deskripsi yang valid</div>
                                     </div>
                                 </div>
@@ -64,7 +57,7 @@
                                     </div>
                                 </div>
                                 <div class="text-center"> 
-                                    <button type="submit" class="btn btn-sm text-white" style="background-color:#055E68; border-radius:20px"><i class="bi bi-box-arrow-in-down"></i> Simpan</button>
+                                    <button type="submit" class="btn btn-sm text-white" style="background-color:#1e293b; border-radius:20px"><i class="bi bi-box-arrow-in-down"></i> Simpan</button>
                                 </div>
                             </form>
                         </div>

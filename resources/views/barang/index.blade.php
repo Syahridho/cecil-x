@@ -24,12 +24,12 @@
                                         <div class="col-sm-6">
                                             <form action="{{ url('barang') }}" method="get" class="col-12" role="search" style="border-radius: 20px">
                                                 <input type="search" class="form-control form-control-sm me-1" name="katakunci" value="{{ Request::get('katakunci') }}" placeholder="Search..." aria-label="Search">
-                                                {{-- <button class="btn" type="submit" style="color:#055E68"><i class="bi bi-magnifying-glass"></i></button> --}}
+                                                {{-- <button class="btn" type="submit" style="color:#1e293b"><i class="bi bi-magnifying-glass"></i></button> --}}
                                             </form>
                                         </div>
                                     </div>
                                 <div class="text-end col-6">
-                                    <a href="{{ url('barang/create') }}" type="button" class="btn btn-sm text-white" style="background-color: #055E68; border-radius:20px">
+                                    <a href="{{ url('barang/create') }}" type="button" class="btn btn-sm text-white" style="background-color: #1e293b; border-radius:20px">
                                         <i class="bi bi-plus"></i> Tambah Data
                                     </a>
                                 </div>
@@ -51,11 +51,11 @@
                                             <td>{{ $item->created_at }}</a></td>
                                             <td>Rp. {{ $item->harga_awal }}</a></td>
                                             <td>
-                                                <a href="{{ url('barang/'.$item->id.'/edit') }}" class="btn btn-sm text-white" style="background-color: #055E68; border-radius: 20px"><i class="bi bi-pencil-square"></i></a>
+                                                <a href="{{ url('barang/'.$item->id.'/edit') }}" class="btn btn-sm text-white" style="background-color: #1e293b; border-radius: 20px"><i class="bi bi-pencil-square"></i></a>
                                                 <form onsubmit="return confirm('Data Akan Dihapus')" action="{{ url('barang/'.$item->id) }}" method="post" class="d-inline">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm text-white" style="background-color: #055E68; border-radius: 20px" role="button"><i class="bi bi-trash"></i></button>
+                                                    <button type="submit" class="btn btn-sm text-white" style="background-color: #1e293b; border-radius: 20px" role="button"><i class="bi bi-trash"></i></button>
                                                 </form>
                                             </td>
                                         </tr>

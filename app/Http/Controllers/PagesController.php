@@ -12,75 +12,46 @@ class PagesController extends Controller
 {
     public function landing()
     {
-        if(Lelang::where('lelang.status', 'Dibuka')->orWhere('lelang.status', 'Ditutup')->exists()){
-            $product1 = Lelang::where('lelang.id', '1')
+        // Cek apakah ada lelang yang statusnya 'Dibuka' atau 'Ditutup'
+        $query = Lelang::where('lelang.status', 'Dibuka')
+            ->orWhere('lelang.status', 'Ditutup');
+        
+        // Pastikan ada lelang sebelum menjalankan query yang kompleks
+        if ($query->exists()) {
+            $products = $query
                 ->join('barang', 'barang.id', '=', 'lelang.id_barang')
-                // ->leftJoin('history', 'history.id_lelang', '=', 'lelang.id')
+                // LEFT JOIN ke tabel history untuk mendapatkan penawaran tertinggi
+                // Kami menggunakan subquery yang disematkan untuk mendapatkan penawaran MAX
                 ->leftJoin('history', function ($join) {
                     $join->on('lelang.id', '=', 'history.id_lelang')
-                        ->whereRaw('history.penawaran_harga = (SELECT MAX(penawaran_harga) FROM history WHERE id_lelang = lelang.id)');
+                        // Kondisi untuk hanya mengambil baris history yang memiliki harga penawaran MAX
+                        ->whereRaw('history.penawaran_harga = (
+                            SELECT MAX(penawaran_harga) 
+                            FROM history 
+                            WHERE id_lelang = lelang.id
+                        )');
                 })
-                ->select('lelang.id', 'barang.nama_barang', 'barang.harga_awal', 'barang.deskripsi_barang', 'barang.foto', 'history.penawaran_harga')
-                ->where(function ($query) {
-                    $query->whereNull('history.id_lelang')
-                        ->orWhere('history.penawaran_harga', function ($subquery) {
-                            $subquery->select('penawaran_harga')
-                                ->from('history')
-                                ->whereColumn('id_lelang', 'lelang.id')
-                                ->orderByDesc('penawaran_harga')
-                                ->limit(1);
-                        });
-                })
-                ->first();
-    
-            $product2 = Lelang::where('lelang.id', '2')
-                ->join('barang', 'barang.id', '=', 'lelang.id_barang')
-                // ->leftJoin('history', 'history.id_lelang', '=', 'lelang.id')
-                ->leftJoin('history', function ($join) {
-                    $join->on('lelang.id', '=', 'history.id_lelang')
-                        ->whereRaw('history.penawaran_harga = (SELECT MAX(penawaran_harga) FROM history WHERE id_lelang = lelang.id)');
-                })
-                ->select('lelang.id', 'barang.nama_barang', 'barang.harga_awal', 'barang.deskripsi_barang', 'barang.foto', 'history.penawaran_harga')
-                ->where(function ($query) {
-                    $query->whereNull('history.id_lelang')
-                        ->orWhere('history.penawaran_harga', function ($subquery) {
-                            $subquery->select('penawaran_harga')
-                                ->from('history')
-                                ->whereColumn('id_lelang', 'lelang.id')
-                                ->orderByDesc('penawaran_harga')
-                                ->limit(1);
-                        });
-                })
-                ->first();
-    
-            $product3 = Lelang::where('lelang.id', '3')
-                ->join('barang', 'barang.id', '=', 'lelang.id_barang')
-                // ->leftJoin('history', 'history.id_lelang', '=', 'lelang.id')
-                ->leftJoin('history', function ($join) {
-                    $join->on('lelang.id', '=', 'history.id_lelang')
-                        ->whereRaw('history.penawaran_harga = (SELECT MAX(penawaran_harga) FROM history WHERE id_lelang = lelang.id)');
-                })
-                ->select('lelang.id', 'barang.nama_barang', 'barang.harga_awal', 'barang.deskripsi_barang', 'barang.foto', 'history.penawaran_harga')
-                ->where(function ($query) {
-                    $query->whereNull('history.id_lelang')
-                        ->orWhere('history.penawaran_harga', function ($subquery) {
-                            $subquery->select('penawaran_harga')
-                                ->from('history')
-                                ->whereColumn('id_lelang', 'lelang.id')
-                                ->orderByDesc('penawaran_harga')
-                                ->limit(1);
-                        });
-                })
-                ->first();
+                // Kelompokkan berdasarkan id lelang untuk memastikan kita mendapatkan satu baris per lelang.
+                // Walaupun dengan subquery join di atas ini mungkin tidak perlu, 
+                // ini adalah praktik yang baik jika query history mengembalikan beberapa baris penawaran MAX yang sama.
+                ->groupBy('lelang.id', 'barang.nama_barang', 'barang.harga_awal', 'barang.deskripsi_barang', 'barang.foto', 'history.penawaran_harga')
+                ->select(
+                    'lelang.id', 
+                    'barang.nama_barang', 
+                    'barang.harga_awal', 
+                    'barang.deskripsi_barang', 
+                    'barang.foto', 
+                    // Karena kita melakukan GROUP BY, kita hanya perlu menyeleksi penawaran_harga
+                    'history.penawaran_harga'
+                )
+                ->get(); // Ambil SEMUA hasilnya, bukan hanya satu
         } else {
-
+            $products = collect(); // Jika tidak ada lelang, kembalikan Collection kosong
         }
 
         return view('pages.landing', [
-            'product1' => $product1,
-            'product2' => $product2,
-            'product3' => $product3,
-            'title' => 'Pojok Lelang | Home'
+            'products' => $products, // Kirim SEMUA produk ke view
+            'title' => 'Lelang | Home'
         ]);
     }
 
@@ -100,14 +71,14 @@ class PagesController extends Controller
         return view('pages.profile-new')->with([
             'telepon' => $telepon,
             'history' => $history,
-            'title' => 'Pojok Lelang | Your Profile'
+            'title' => 'Lelang | Profile'
         ]);
     }
 
     public function about()
     {
         return view('pages.about-new', [
-            'title' => 'Pojok lelang | About'
+            'title' => 'Lelang | About'
         ]);
     }
 }

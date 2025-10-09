@@ -10,6 +10,7 @@ use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SignupadminController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\TeleponController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -56,3 +57,7 @@ Route::resource('/masyarakat', MasyarakatController::class)->middleware('User');
 Route::resource('/barang', BarangController::class)->middleware('User');
 Route::resource('/lelang', LelangController::class)->middleware('User');
 Route::resource('/gallery', GaleryController::class);
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+});

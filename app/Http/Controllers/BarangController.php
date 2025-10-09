@@ -28,7 +28,7 @@ class BarangController extends Controller
         }
         return view('barang.index')->with([
             'barang' => $barang,
-            'title' => 'Pojok Lelang | Data Barang',
+            'title' => 'Lelang | Data Barang',
         ]);
     }
 
@@ -40,7 +40,7 @@ class BarangController extends Controller
     public function create()
     {
         return view('barang.create')->with([
-            'title' => 'Pojok Lelang | Tambah Data Barang',
+            'title' => 'Lelang | Tambah Data Barang',
         ]);
     }
 
@@ -55,11 +55,13 @@ class BarangController extends Controller
         Session::flash('id', $request->id);
         Session::flash('nama_barang', $request->nama_barang);
         Session::flash('harga_awal', $request->harga_awal);
+        Session::flash('deskripsi_barang', $request->deskripsi_barang);
 
         $request->validate([
-            'id' => 'required|numeric|unique:barang,id',
+            'id' => 'numeric|unique:barang,id',
             'nama_barang' => 'required',
             'harga_awal' => 'required|numeric',
+            'deskripsi_barang' => 'required',
             'foto' => 'required|mimes:jpeg,jpg,png,gif'
         ]);
 
@@ -93,7 +95,7 @@ class BarangController extends Controller
 
         return view('barang.detail')->with([
             'barang' => $barang,
-            'title' => 'Pojok Lelang | Detail Barang',
+            'title' => 'Lelang | Detail Barang',
         ]);
     }
 
@@ -109,7 +111,7 @@ class BarangController extends Controller
 
         return view('barang.edit')->with([
             'barang' => $barang,
-            'title' => 'Pojok Lelang | Edit Data Barang'
+            'title' => 'Lelang | Edit Data Barang'
         ]);
     }
 

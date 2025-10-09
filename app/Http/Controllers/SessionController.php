@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -13,37 +11,42 @@ class SessionController extends Controller
     function index()
     {
         return view('pages.login-new', [
-            'title' => 'Pojok Lelang | Log In'
+            'title' => 'Lelang | Log In'
         ]);
     }
 
     function login(Request $request)
     {
         Session::flash('username', $request->username);
-
+        
         $request->validate([
-            'username'=>'required',
-            'password'=>'required'
+            'username' => 'required',
+            'password' => 'required'
+        ], [
+            'username.required' => 'Username harus diisi',
+            'password.required' => 'Password harus diisi'
         ]);
 
         $infologin = [
-            'username'=>$request->username,
-            'password'=>$request->password,
+            'username' => $request->username,
+            'password' => $request->password,
         ];
 
         if(Auth::attempt($infologin)){
             toast('Berhasil Log In!','success');
             return redirect('/profile');
         } else {
-            toast('Log In Gagal!','warning');
-            return redirect('/login');
+            toast('Username atau Password salah!','error');
+            return redirect('/login')->withErrors([
+                'username' => 'Username atau password salah.',
+            ])->withInput($request->only('username'));
         }
     }
 
     function register()
     {
         return view('pages.register-new',[
-            'title' => 'Pojok Lelang | Register'
+            'title' => 'Lelang | Register'
         ]);
     }
 
@@ -51,32 +54,38 @@ class SessionController extends Controller
     {
         Session::flash('nama', $request->nama);
         Session::flash('username', $request->username);
-
+        
         $request->validate([
-            'nama'=>'required',
-            'username'=>'required|unique:users',
-            'password'=>'required|min:8',
+            'nama' => 'required',
+            'username' => 'required|unique:users',
+            'password' => 'required|min:8',
+        ], [
+            'nama.required' => 'Nama harus diisi',
+            'username.required' => 'Username harus diisi',
+            'username.unique' => 'Username sudah digunakan',
+            'password.required' => 'Password harus diisi',
+            'password.min' => 'Password minimal 8 karakter'
         ]);
 
         $data = [
-            'nama'=>$request->nama,
-            'username'=>$request->username,
-            'password'=>Hash::make($request->password),
-            'level'=>'Masyarakat',
+            'nama' => $request->nama,
+            'username' => $request->username,
+            'password' => Hash::make($request->password),
+            'level' => 'Masyarakat',
         ];
+
         User::create($data);
 
         $infologin = [
-            'nama'=>$request->nama,
-            'username'=>$request->username,
-            'password'=>$request->password,
+            'username' => $request->username,
+            'password' => $request->password,
         ];
 
         if(Auth::attempt($infologin)){
             toast('Berhasil Register!','success');
             return redirect('profile');
         } else {
-            toast('Register Gagal!','warning');
+            toast('Register Gagal!','error');
             return redirect('register');
         }
     }

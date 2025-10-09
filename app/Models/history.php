@@ -26,9 +26,14 @@ class History extends Model
 
     public function barang()
     {
-        return $this->belongsTo(Barang::class);
+        return $this->belongsTo(Barang::class, 'id_barang', 'id');
     }
     
+    public function masyarakat()
+    {
+        return $this->belongsTo(User::class, 'id_masyarakat', 'id');
+    }
+
     public function lelang()
     {
         return $this->belongsTo(Lelang::class);

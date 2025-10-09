@@ -15,6 +15,7 @@ class Barang extends Model
         'id',
         'nama_barang',
         'harga_awal',
+        'deskripsi_barang',
         'foto'
     ];
     
